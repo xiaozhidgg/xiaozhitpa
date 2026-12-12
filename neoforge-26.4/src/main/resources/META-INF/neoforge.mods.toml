@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "xiaozhi_tpa"
+version = "1.0.3-neoforge"
+displayName = "Xiaozhi TPA"
+description = "A server-side TPA / home / back mod for NeoForge 26.4. Ported from the Forge 1.20.1 'xsytpa' mod."
+authors = "xiaozhi"
+
+# Server-only mod: clients do not need it installed, and version mismatch is ignored.
+displayTest = "IGNORE_SERVER_VERSION"
+
+[[dependencies.xiaozhi_tpa]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.4.0.23-beta,26.5)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.xiaozhi_tpa]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.4]"
+ordering = "NONE"
+side = "BOTH"
