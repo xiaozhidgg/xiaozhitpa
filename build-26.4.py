@@ -18,7 +18,7 @@ def build(loader):
     project = ROOT / (loader + '-26.4')
     output = project / 'build/libs'
     output.mkdir(parents=True, exist_ok=True)
-    artifact = output / f'xiaozhi_tpa-1.0.3-{loader}-26.4.jar'
+    artifact = output / f'xiaozhi_tpa-1.0.4-{loader}-26.4.jar'
     sources = sorted((project / 'src/main/java').rglob('*.java'))
     classpath = os.pathsep.join(str(CACHE / entry) for entry in ['server/*', *LIBRARIES[loader]])
     with tempfile.TemporaryDirectory(dir=project / 'build') as scratch:

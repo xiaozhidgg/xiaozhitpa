@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "xiaozhi_tpa",
-  "version": "1.0.3-fabric",
+  "version": "1.0.4-fabric",
   "name": "Xiaozhi TPA",
   "description": "A server-side TPA / home / back mod for Fabric.",
   "authors": [

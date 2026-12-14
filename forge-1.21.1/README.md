@@ -1,6 +1,6 @@
 # Xiaozhi TPA — Forge 1.21.1
 
-服务端专用 TPA 模组（`modid = xiaozhi_tpa`，版本 `1.0.0-forge`）。仅需装入 Forge 1.21.1 **服务端** 的 `mods/`，客户端无需本模组。
+服务端专用 TPA 模组（`modid = xiaozhi_tpa`，版本 `1.0.4-forge`）。仅需装入 Forge 1.21.1 **服务端** 的 `mods/`，客户端无需本模组。
 
 ## 命令
 | 命令 | 说明 |
@@ -18,6 +18,6 @@
 TPA 请求 60 秒超时；数据存世界存档（按维度分多座命名家）。语言：中文+英文。
 
 ## 构建
-需 **JDK 21**，`gradle build`（或 `gradlew.bat build`），产物 `build/libs/xiaozhi_tpa-1.0.0-forge.jar`。
+需 **JDK 21**，`gradle build`（或 `gradlew.bat build`），产物 `build/libs/xiaozhi_tpa-1.0.4-forge.jar`。
 
 如需生成 Gradle Wrapper：`gradle wrapper`。

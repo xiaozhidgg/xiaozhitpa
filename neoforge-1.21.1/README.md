@@ -45,7 +45,7 @@ Steps on your machine:
 
    (or `gradle build`).
 
-4. The mod jar is produced at `build/libs/xiaozhi_tpa-1.0.0-neoforge.jar`. Drop it into your server's `mods/`
+4. The mod jar is produced at `build/libs/xiaozhi_tpa-1.0.4-neoforge.jar`. Drop it into your server's `mods/`
    folder (NeoForge 1.21.1 server).
 
 Optional — rebuild the wrapper if you have Gradle:

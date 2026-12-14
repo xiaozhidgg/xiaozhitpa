@@ -1,10 +1,12 @@
 package com.xiaozhi.tpa;
 
 import com.xiaozhi.tpa.commands.CommandRegister;
+import com.xiaozhi.tpa.data.TpaManager;
 import com.xiaozhi.tpa.util.SaveBackPosition;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -12,6 +14,11 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = XiaozhiTpaMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class EventHandler {
     private EventHandler() {}
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        TpaManager.clear();
+    }
 
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {

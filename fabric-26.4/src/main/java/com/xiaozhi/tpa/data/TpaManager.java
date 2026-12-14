@@ -21,53 +21,62 @@ public final class TpaManager {
     private TpaManager() {}
 
     public static boolean hasIncoming(ServerPlayer target) {
-        TpaRequest req = INCOMING.get(target.getUUID());
-        return req != null && !isExpired(req);
+        return getIncoming(target) != null;
     }
 
     public static boolean hasOutgoing(ServerPlayer from) {
-        TpaRequest req = OUTGOING.get(from.getUUID());
-        return req != null && !isExpired(req);
+        return outgoing(from.getUUID(), System.currentTimeMillis()) != null;
     }
 
-    /** Returns the pending request addressed to {@code target}, or null if none / expired. */
     public static TpaRequest getIncoming(ServerPlayer target) {
-        TpaRequest req = INCOMING.get(target.getUUID());
-        if (req == null) {
-            return null;
-        }
-        if (isExpired(req)) {
-            removeRequest(target);
-            return null;
-        }
-        return req;
+        return incoming(target.getUUID(), System.currentTimeMillis());
     }
 
     public static void sendRequest(ServerPlayer from, ServerPlayer to) {
-        TpaRequest previous = OUTGOING.remove(from.getUUID());
-        if (previous != null) {
-            INCOMING.remove(previous.target(), previous);
-        }
-        removeRequest(to);
-        TpaRequest req = new TpaRequest(from.getUUID(), to.getUUID(), System.currentTimeMillis());
-        INCOMING.put(to.getUUID(), req);
-        OUTGOING.put(from.getUUID(), req);
+        send(from.getUUID(), to.getUUID(), System.currentTimeMillis());
     }
 
-    /** Clears the pending request addressed to {@code target}. */
     public static void removeRequest(ServerPlayer target) {
-        TpaRequest req = INCOMING.remove(target.getUUID());
-        if (req != null) {
-            OUTGOING.remove(req.from(), req);
+        removeIncoming(target.getUUID());
+    }
+
+    // The caller checks availability on the server thread. Keep the other direction intact.
+    static void send(UUID from, UUID target, long now) {
+        unlink(OUTGOING.get(from));
+        removeIncoming(target);
+        TpaRequest request = new TpaRequest(from, target, now);
+        INCOMING.put(target, request);
+        OUTGOING.put(from, request);
+    }
+
+    static TpaRequest incoming(UUID target, long now) {
+        return active(INCOMING.get(target), now);
+    }
+
+    static TpaRequest outgoing(UUID from, long now) {
+        return active(OUTGOING.get(from), now);
+    }
+
+    static void removeIncoming(UUID target) {
+        unlink(INCOMING.get(target));
+    }
+
+    private static TpaRequest active(TpaRequest request, long now) {
+        if (request != null && now - request.timestamp() > Reference.TPA_TIMEOUT) {
+            unlink(request);
+            return null;
         }
+        return request;
+    }
+
+    private static void unlink(TpaRequest request) {
+        if (request == null) return;
+        INCOMING.remove(request.target(), request);
+        OUTGOING.remove(request.from(), request);
     }
 
     public static void clear() {
         INCOMING.clear();
         OUTGOING.clear();
-    }
-
-    private static boolean isExpired(TpaRequest req) {
-        return System.currentTimeMillis() - req.timestamp() > Reference.TPA_TIMEOUT;
     }
 }
