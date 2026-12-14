@@ -16,11 +16,12 @@
 |---|---|---|---|---|
 | Forge | 1.20.1 | `forge-1.20.1/` | `1.0.0-forge` | — |
 | Forge | 1.21.1 | `forge-1.21.1/` | `1.0.0-forge` | — |
+| NeoForge | 1.20.1 | `neoforge-1.20.1/` | `1.0.3-neoforge` | Java 17 · NeoForge 47.1.106 |
 | NeoForge | 1.21.1 | `neoforge-1.21.1/` | `1.0.0-neoforge` | ✅ 已完成源码 |
 | Fabric | 1.20.1 | `fabric-1.20.1/` | `1.0.0-fabric` | — |
 | Fabric | 1.21.1 | `fabric-1.21.1/` | `1.0.0-fabric` | — |
 
-> ⚠️ NeoForge 从 **1.20.2** 才诞生，因此 **1.20.1 没有 NeoForge**，只能使用 Forge 或 Fabric。
+> **NeoForge 1.20.1** 属于早期 47.1.x 分支，沿用 `net.minecraftforge` 包名和 `forge` 加载器标识。按服务端加载器选一个包即可，不要与 Forge 版同时安装。
 
 ## 命令（所有版本一致，所有玩家可用）
 
@@ -59,6 +60,7 @@
 xiaozhi-tpa/
   forge-1.20.1/        # Forge 1.20.1 工程
   forge-1.21.1/        # Forge 1.21.1 工程
+  neoforge-1.20.1/     # NeoForge 47.1.x 工程（Java 17，独立构建）
   neoforge-1.21.1/     # NeoForge 1.21.1 工程（已完成）
   fabric-1.20.1/       # Fabric 1.20.1 工程
   fabric-1.21.1/       # Fabric 1.21.1 工程
